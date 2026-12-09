@@ -250,7 +250,7 @@ func (s *Store) Verifier() auth.TokenVerifier {
 
 func (s *Store) verify(_ context.Context, token string, _ *http.Request) (*auth.TokenInfo, error) {
 	s.maybeReload()
-	if !wellFormed(s.prefix, token) {
+	if !WellFormed(s.prefix, token) {
 		s.reject(reasonMalformed, "")
 		return nil, auth.ErrInvalidToken
 	}

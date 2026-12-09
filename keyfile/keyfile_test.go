@@ -51,7 +51,7 @@ func TestMint_Shape(t *testing.T) {
 	if sha != hashOf(tok) {
 		t.Errorf("returned sha256 does not match the token")
 	}
-	if !wellFormed("dzk", tok) {
+	if !WellFormed("dzk", tok) {
 		t.Errorf("minted token fails its own format check")
 	}
 	tok2, _, _ := Mint("dzk")
@@ -62,6 +62,34 @@ func TestMint_Shape(t *testing.T) {
 		if _, _, err := Mint(bad); err == nil {
 			t.Errorf("Mint(%q) accepted an invalid prefix", bad)
 		}
+	}
+}
+
+func TestWellFormed_RoundTripAndMutation(t *testing.T) {
+	tok, _, err := Mint("dzk")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !WellFormed("dzk", tok) {
+		t.Fatal("minted token must be well formed")
+	}
+	if WellFormed("abc", tok) {
+		t.Error("wrong prefix accepted")
+	}
+	// Change each character in turn: the CRC (or the prefix/marker check) must
+	// reject every one-character change.
+	for i := range len(tok) {
+		repl := byte('0')
+		if tok[i] == repl {
+			repl = '1'
+		}
+		mut := tok[:i] + string(repl) + tok[i+1:]
+		if WellFormed("dzk", mut) {
+			t.Errorf("one-character change at %d accepted: %q", i, mut)
+		}
+	}
+	if WellFormed("dzk", tok[:len(tok)-1]) || WellFormed("dzk", tok+"0") || WellFormed("dzk", "") {
+		t.Error("wrong-length token accepted")
 	}
 }
 

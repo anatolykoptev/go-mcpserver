@@ -77,9 +77,14 @@ func encodeBase62(n *big.Int, width int) string {
 	return string(digits)
 }
 
-// wellFormed checks prefix, marker, length, alphabet and checksum. It touches
-// no key material and performs no lookup.
-func wellFormed(prefix, token string) bool {
+// WellFormed reports whether token has the exact layout Mint produces for
+// prefix: prefix and version marker, the fixed length, the base62 alphabet and
+// a matching CRC-32 suffix. It touches no key material and performs no store
+// lookup, so a caller can reject a malformed token before any lookup.
+//
+// The CRC only catches typos and truncation. It is not a MAC: anyone can
+// compute it, so a true result says nothing about whether the token is issued.
+func WellFormed(prefix, token string) bool {
 	head := len(prefix) + len(versionMarker)
 	if len(token) != head+bodyLen+crcLen || !strings.HasPrefix(token, prefix+versionMarker) {
 		return false
