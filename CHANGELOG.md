@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.23.0](https://github.com/anatolykoptev/go-mcpserver/compare/v0.22.2...v0.23.0) (2026-12-09)
+
+
+### Added
+
+* **keyfile:** export WellFormed for pre-lookup token checks ([#62](https://github.com/anatolykoptev/go-mcpserver/issues/62)) ([857d3ae](https://github.com/anatolykoptev/go-mcpserver/commit/857d3ae176e316695e6aff87e636dc3dfeb4c3f2))
+
+
+### Documentation
+
+* bring repository documents up to the repo-standards set ([#54](https://github.com/anatolykoptev/go-mcpserver/issues/54)) ([662e462](https://github.com/anatolykoptev/go-mcpserver/commit/662e46271c22170fa1e7475492f4883c664f73ba))
+
 ## [0.22.2](https://github.com/anatolykoptev/go-mcpserver/compare/v0.22.1...v0.22.2) (2026-11-08)
 
 
